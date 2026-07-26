@@ -1,0 +1,67 @@
+# Dynamo Diversity Taxonomy
+# Controlled vocabulary for task classification
+
+categories = [
+    "software_engineering",
+    "debugging_and_repair",
+    "build_dependency_and_release_management",
+    "systems_infrastructure_and_operations",
+    "data_processing_and_etl",
+    "data_querying_and_databases",
+    "data_science_and_reporting",
+    "machine_learning_and_ai",
+    "model_training_and_ml_infrastructure",
+    "security",
+    "scientific_computing_and_domain_science",
+    "mathematics_and_formal_reasoning",
+    "hardware_embedded_and_low_level_systems",
+    "file_and_media_operations",
+    "games_puzzles_and_interactive_simulation",
+    "regulated_knowledge_work_and_business_operations"
+]
+
+task_objectives = [
+    "implement",
+    "fix",
+    "configure",
+    "analyze",
+    "transform",
+    "validate",
+    "optimize",
+    "migrate",
+    "refactor",
+    "test",
+    "debug",
+    "build_or_package",
+    "deploy_or_operate",
+    "recover_or_repair_artifact",
+    "generate",
+    "compare_or_select",
+    "secure_or_harden",
+    "automate_workflow"
+]
+
+artifact_types = [
+    "codebase",
+    "single_script_or_program",
+    "test_suite_or_benchmark",
+    "build_system_or_package_metadata",
+    "configuration_file",
+    "shell_environment",
+    "service_or_daemon",
+    "container_or_virtual_environment",
+    "database_or_structured_store",
+    "dataset_or_tabular_file",
+    "text_or_log_file",
+    "document_or_report",
+    "archive_or_compressed_artifact",
+    "binary_executable_or_library",
+    "media_artifact",
+    "model_or_checkpoint",
+    "hardware_or_firmware_artifact",
+    "network_endpoint_or_protocol_artifact",
+    "repository_history_or_version_control_state",
+    "security_artifact",
+    "mathematical_or_scientific_model",
+    "generated_output_artifact"
+]

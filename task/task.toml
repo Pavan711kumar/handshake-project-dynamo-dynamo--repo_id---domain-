@@ -1,0 +1,35 @@
+artifacts = ["/app/output/metrics_summary.json", "/app/output/rejected_report.csv"]
+
+[task]
+name = "dynamo/log-anomaly-windowing"
+description = "Decompress, validate SHA256 checksums, deduplicate, and window microservice log streams into 5-minute metric summaries."
+
+[metadata]
+category = "software_engineering"
+subcategory = "feature_implementation"
+
+model_tested = "GPT-5.4"
+agent_tested = "Terminus-2"
+
+task_objective = ["implement", "transform"]
+artifact_type = ["codebase", "dataset_or_tabular_file"]
+expert_time_estimate_hours = 1
+
+difficulty_explanation = "Requires multi-step processing of compressed gzip log archives, hex string decoding, SHA-256 integrity hashing, timestamp truncation to 5-minute windows, nearest-rank p95 percentile calculations, error rate filtering per service, and strict dual-file JSON/CSV formatting."
+solution_explanation = "The reference solution reads all gzip archives, verifies payload hex decoding and SHA256 checksums, writes rejected count CSV report, deduplicates by trace_id and timestamp selecting minimum latency_ms, groups records into 5-minute windows, calculates p95 latency and service error rates, and writes formatted metrics summary JSON."
+verification_explanation = "Pytest verifier asserts output file existence, validates CSV headers and alphabetical service ordering, checks exact corrupted count values, and verifies JSON window structure, chronological ordering, p95 latency math, overall error rate, and anomalous service lists."
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 300.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+allow_internet = true
+mcp_servers = []
